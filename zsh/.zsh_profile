@@ -4,6 +4,8 @@ catr() {
 
 export GOPATH=$HOME/go
 
+[ -f ~/src/dotfiles/zsh/.zsh_aliases ] && source ~/src/dotfiles/zsh/.zsh_aliases
+
 # Override Kali prompt to include timestamp for documentation
 if [[ "$PROMPT_ALTERNATIVE" == "twoline" ]]; then
     prompt_symbol=㉿

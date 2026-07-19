@@ -1,0 +1,4 @@
+# =============================================================================
+# Shell Stabilization
+# =============================================================================
+alias stabilize='echo "python3 -c '"'"'import pty;pty.spawn(\"/bin/bash\")'"'"'" | xclip -selection clipboard && echo "[*] Copied: python3 pty.spawn" && echo "[*] Then: Ctrl+Z → stty raw -echo; fg"'
