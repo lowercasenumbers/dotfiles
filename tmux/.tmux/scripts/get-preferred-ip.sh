@@ -9,7 +9,7 @@ get_ip_for_interface() {
 
 # Interface preference order: VPN first, then primary
 get_preferred_interface() {
-    local interfaces=("tun0" "lowercase" "wg0" "enp7s0" "eth0")
+    local interfaces=("tun0" "lowercase" "wg0" "enp7s0" "eth0" "wlan0")
     for iface in "${interfaces[@]}"; do
         if ip -o -4 addr show dev "$iface" &>/dev/null; then
             echo "$iface"
