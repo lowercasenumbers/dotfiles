@@ -12,3 +12,54 @@ if [[ "$PROMPT_ALTERNATIVE" == "twoline" ]]; then
     PROMPT=$'%F{%(#.blue.green)}┌──${debian_chroot:+($debian_chroot)─}${VIRTUAL_ENV:+($(basename $VIRTUAL_ENV))─}(%B%F{%(#.red.blue)}%n'$prompt_symbol$'%m%b%F{%(#.blue.green)})-[%B%F{reset}%(6~.%-1~/…/%4~.%5~)%b%F{%(#.blue.green)}]\n└─%F{cyan}[%D{%Y-%m-%d %H:%M:%S}]%F{%(#.blue.green)}─%B%(#.%F{red}#.%F{blue}$)%b%F{reset} '
     unset prompt_symbol
 fi
+
+# =============================================================================
+# Portable settings from kraken's .zshrc (Kali boxes get them through this file)
+# =============================================================================
+
+# History: much bigger than Kali's 1000, shared across shells
+HISTSIZE=32768
+SAVEHIST=$HISTSIZE
+setopt APPEND_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+
+# Up/Down search history for lines starting with what is typed
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey "^[[A" up-line-or-beginning-search
+bindkey "^[[B" down-line-or-beginning-search
+
+# Directories
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+# Editor: n opens the current directory, n <file> opens files
+n() { if [ "$#" -eq 0 ]; then nvim .; else nvim "$@"; fi; }
+
+# Git
+alias g='git'
+alias gcm='git commit -m'
+alias gcam='git commit -a -m'
+alias gcad='git commit -a --amend'
+
+# Docker
+alias d='docker'
+
+# Archives
+compress() { tar -czf "${1%/}.tar.gz" "${1%/}"; }
+alias decompress="tar -xzf"
+
+# Open a file or URL with the desktop's default app
+open() { xdg-open "$@" >/dev/null 2>&1 & }
+
+# Only where the tools exist (kraken has them; Kali does not by default)
+if command -v eza &> /dev/null; then
+  alias ls='eza -lh --group-directories-first --icons=auto'
+  alias lsa='ls -a'
+  alias lt='eza --tree --level=2 --long --icons --git'
+  alias lta='lt -a'
+fi
+if command -v fzf &> /dev/null && command -v bat &> /dev/null; then
+  alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
+fi
